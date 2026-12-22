@@ -27,7 +27,6 @@ export default function AdminDashboard() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    // Check if admin is logged in
     const token = localStorage.getItem('adminToken');
     if (!token) {
       router.push('/admin/login');
@@ -74,29 +73,47 @@ export default function AdminDashboard() {
   };
 
   if (!adminToken) {
-    return null; // Loading state when checking auth
+    return null;
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-amber-50/30 via-white to-blue-50/30">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-amber-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 min-w-0">
-            <h1 className="text-base font-bold bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-transparent truncate">
-              Admin Dashboard
-            </h1>
+    <main className="min-h-screen bg-transparent text-slate-900">
+      <nav className="sticky top-0 z-40 border-b border-white/40 bg-[linear-gradient(180deg,rgba(255,253,248,0.92),rgba(255,249,239,0.78))] backdrop-blur-xl dark:border-white/10 dark:bg-[linear-gradient(180deg,rgba(13,20,34,0.95),rgba(17,26,42,0.9))]">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <Image
+              src="/brand-images/logo"
+              alt="Petal Paradise logo"
+              width={42}
+              height={42}
+              className="h-10 w-10 object-contain dark:hidden"
+              unoptimized
+            />
+            <Image
+              src="/brand-images/logo-dark.png"
+              alt="Petal Paradise logo"
+              width={42}
+              height={42}
+              className="hidden h-10 w-10 object-contain dark:block"
+              unoptimized
+            />
+            <div className="min-w-0">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400">Petal Paradise</p>
+              <h1 className="truncate font-display text-2xl font-semibold text-slate-900 dark:text-white">
+                Admin Dashboard
+              </h1>
+            </div>
           </div>
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             <Link
               href="/"
-              className="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-full border border-amber-200 text-amber-700 text-xs font-semibold transition-all hover:bg-amber-50"
+              className="flex-1 rounded-full bg-white/80 px-4 py-2 text-center text-xs font-semibold uppercase tracking-[0.14em] text-slate-800 shadow-[0_10px_24px_rgba(25,48,78,0.08)] transition-all hover:-translate-y-0.5 hover:bg-white sm:flex-none"
             >
               View Store
             </Link>
             <button
               onClick={handleLogout}
-              className="flex-1 sm:flex-none px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 text-white text-xs font-semibold transition-all hover:shadow-md"
+              className="flex-1 rounded-full bg-[linear-gradient(135deg,#1f4f88,#d8b15b)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-[0_12px_26px_rgba(31,79,136,0.2)] transition-all hover:-translate-y-0.5 sm:flex-none"
             >
               Logout
             </button>
@@ -104,26 +121,26 @@ export default function AdminDashboard() {
         </div>
       </nav>
 
-      {/* Dashboard Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
-        {/* Header */}
+      <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-transparent">Product Management</h2>
-            <p className="text-gray-400 text-xs mt-1">Add, edit, and delete your products (bracelets & flowers)</p>
+            <p className="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.36em] text-slate-500 dark:text-slate-400">
+              Store Manager
+            </p>
+            <h2 className="font-display text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">Product Management</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Add, edit, and delete your products (bracelets & flowers)</p>
           </div>
           <button
             onClick={() => {
               setEditingProduct(null);
               setShowForm(true);
             }}
-            className="w-full sm:w-auto px-4 py-2 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 text-white text-xs font-semibold transition-all hover:shadow-md hover:scale-105"
+            className="w-full rounded-full bg-[linear-gradient(135deg,#1f4f88,#d8b15b)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_16px_32px_rgba(31,79,136,0.22)] transition-all hover:-translate-y-0.5 sm:w-auto"
           >
             + Add New Product
           </button>
         </div>
 
-        {/* Product Form Modal */}
         {showForm && (
           <ProductForm
             adminToken={adminToken}
@@ -140,49 +157,48 @@ export default function AdminDashboard() {
           />
         )}
 
-        {/* Products List */}
         {loading ? (
-          <div className="flex items-center justify-center min-h-96">
-            <div className="animate-spin">
-              <div className="w-12 h-12 border-4 border-amber-200 border-t-amber-500 rounded-full" />
+          <div className="flex min-h-96 items-center justify-center">
+            <div className="rounded-[32px] bg-white/75 px-10 py-12 shadow-[0_22px_60px_rgba(28,54,86,0.12)] backdrop-blur">
+              <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-[#d8b15b]/25 border-t-[#d8b15b]" />
             </div>
           </div>
         ) : error ? (
-          <div className="rounded-lg bg-red-50 p-6 text-red-800">
-            <p className="font-semibold">Error loading products</p>
-            <p className="text-sm mt-2">{error}</p>
+          <div className="rounded-[28px] bg-white/85 p-8 text-center shadow-[0_22px_60px_rgba(28,54,86,0.12)]">
+            <p className="font-semibold text-red-800">Error loading products</p>
+            <p className="mt-2 text-sm text-red-700">{error}</p>
           </div>
         ) : products.length === 0 ? (
-          <div className="rounded-lg bg-amber-50 p-6 sm:p-12 text-center text-amber-800">
-            <p className="text-lg font-semibold">No products yet</p>
-            <p className="text-sm mt-2">Create your first bracelet or flower bouquet to get started</p>
+          <div className="rounded-[28px] bg-white/85 p-8 text-center shadow-[0_22px_60px_rgba(28,54,86,0.12)] sm:p-12">
+            <p className="font-display text-3xl font-semibold text-slate-900">No products yet</p>
+            <p className="mt-3 text-sm text-slate-600">Create your first bracelet or flower bouquet to get started</p>
             <button
               onClick={() => {
                 setEditingProduct(null);
                 setShowForm(true);
               }}
-              className="mt-4 px-6 py-2 rounded-lg bg-amber-600 text-white font-semibold transition-all hover:bg-amber-700"
+              className="mt-5 rounded-full bg-[linear-gradient(135deg,#1f4f88,#d8b15b)] px-6 py-3 text-sm font-semibold text-white"
             >
               Add First Product
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-lg shadow-lg">
-            <table className="w-full min-w-[680px] bg-white">
-              <thead className="bg-gradient-to-r from-blue-700 to-amber-500 text-white">
+          <div className="overflow-x-auto rounded-[28px] bg-white/90 shadow-[0_22px_60px_rgba(28,54,86,0.12)]">
+            <table className="w-full min-w-[680px]">
+              <thead className="bg-[linear-gradient(135deg,#1f4f88,#d8b15b)] text-white">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold">Image</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold">Name</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold">Price</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold">TikTok</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold">Actions</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em]">Image</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em]">Name</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em]">Price</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em]">TikTok</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em]">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-amber-50">
+              <tbody className="divide-y divide-[#f4ead7]">
                 {products.map((product) => (
-                  <tr key={product._id} className="hover:bg-amber-50/60 transition-colors">
+                  <tr key={product._id} className="transition-colors hover:bg-[#fff8ec]">
                     <td className="px-4 py-3">
-                      <div className="relative h-12 w-12 overflow-hidden rounded-lg">
+                      <div className="relative h-12 w-12 overflow-hidden rounded-2xl">
                         <Image
                           src={product.image}
                           alt={product.name}
@@ -192,10 +208,10 @@ export default function AdminDashboard() {
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-sm font-semibold text-gray-800">{product.name}</p>
+                      <p className="font-display text-lg font-semibold text-slate-900">{product.name}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-sm font-bold text-amber-500">Rs {product.price}</p>
+                      <p className="font-display text-lg font-semibold text-[#c4953d]">Rs {product.price}</p>
                     </td>
                     <td className="px-4 py-3">
                       {product.whatsapp?.startsWith('http') ? (
@@ -203,12 +219,12 @@ export default function AdminDashboard() {
                           href={product.whatsapp}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-semibold text-amber-700 hover:text-amber-800"
+                          className="text-xs font-semibold text-[#1f4f88] hover:text-[#b9872e]"
                         >
                           Open Link
                         </a>
                       ) : (
-                        <span className="text-xs text-gray-400">Not set</span>
+                        <span className="text-xs text-slate-400">Not set</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
@@ -225,13 +241,13 @@ export default function AdminDashboard() {
                             });
                             setShowForm(true);
                           }}
-                          className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 font-semibold text-xs transition-all hover:bg-amber-100"
+                          className="rounded-full bg-[#f7f1e6] px-3 py-1 text-xs font-semibold text-[#8a6a2d] transition-all hover:bg-[#efe3cc]"
                         >
                           Edit
                         </button>
                         <button
                           onClick={() => handleDeleteProduct(product._id)}
-                          className="px-3 py-1 rounded-full bg-red-50 text-red-500 font-semibold text-xs transition-all hover:bg-red-100"
+                          className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-500 transition-all hover:bg-red-100"
                         >
                           Delete
                         </button>

@@ -133,8 +133,8 @@ export default function ProductForm({ onSuccess, onCancel, initialData, adminTok
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-        <h2 className="mb-5 bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-xl font-bold text-transparent">
+      <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-white p-6 shadow-[0_24px_60px_rgba(15,28,49,0.22)]">
+        <h2 className="mb-5 font-display text-3xl font-semibold text-slate-900">
           {initialData ? 'Edit Product' : 'Add New Product'}
         </h2>
 
@@ -146,7 +146,7 @@ export default function ProductForm({ onSuccess, onCancel, initialData, adminTok
             <label className="block text-sm font-semibold text-gray-700">Product Image *</label>
             <div
               onClick={() => !uploading && fileInputRef.current?.click()}
-              className="relative h-44 w-full cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-amber-200 bg-amber-50/50 transition-all hover:bg-amber-50"
+              className="relative h-44 w-full cursor-pointer overflow-hidden rounded-[22px] border-2 border-dashed border-[#d8b15b]/40 bg-[#fff8ec] transition-all hover:bg-[#f8efd9]"
             >
               {imagePreview ? (
                 <Image
@@ -200,11 +200,11 @@ export default function ProductForm({ onSuccess, onCancel, initialData, adminTok
             </p>
           </div>
 
-          <div className="flex gap-3 pt-3 border-t border-amber-50">
-            <button type="submit" disabled={loading || uploading} className="flex-1 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 py-2.5 text-sm font-semibold text-white transition-all hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+          <div className="flex gap-3 pt-3 border-t border-[#f4ead7]">
+            <button type="submit" disabled={loading || uploading} className="flex-1 rounded-full bg-[linear-gradient(135deg,#1f4f88,#d8b15b)] py-2.5 text-sm font-semibold text-white transition-all hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
               {loading ? 'Saving...' : initialData ? 'Update Product' : 'Add Product'}
             </button>
-            <button type="button" onClick={onCancel} className="flex-1 rounded-full border border-amber-200 py-2.5 text-sm font-semibold text-amber-700 hover:bg-amber-50">
+            <button type="button" onClick={onCancel} className="flex-1 rounded-full border border-[#d8b15b]/40 py-2.5 text-sm font-semibold text-[#8a6a2d] hover:bg-[#fff8ec]">
               Cancel
             </button>
           </div>

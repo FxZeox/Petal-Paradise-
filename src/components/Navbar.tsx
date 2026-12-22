@@ -19,16 +19,27 @@ export default function Navbar({ cartCount, onCartOpen }: NavbarProps) {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between sm:h-[78px]">
             <Link href="/" className="flex min-w-0 flex-1 items-center gap-2 transition hover:opacity-90 sm:gap-3.5">
-            <Image
-              src="/brand-images/logo"
-              alt="Petal Paradise logo"
-              width={54}
-              height={54}
-              className="h-11 w-11 shrink-0 object-contain sm:h-[58px] sm:w-[58px]"
-              priority
-              unoptimized
-            />
-            <h1 className="font-display min-w-0 truncate text-xl font-semibold leading-none tracking-[0.03em] text-slate-900 dark:text-white sm:text-[2rem]">
+            <span className="relative h-11 w-11 shrink-0 sm:h-[58px] sm:w-[58px]">
+              <Image
+                src="/brand-images/logo"
+                alt="Petal Paradise logo"
+                width={54}
+                height={54}
+                className="h-11 w-11 object-contain dark:hidden sm:h-[58px] sm:w-[58px]"
+                priority
+                unoptimized
+              />
+              <Image
+                src="/brand-images/logo-dark.png"
+                alt="Petal Paradise logo"
+                width={54}
+                height={54}
+                className="hidden h-11 w-11 object-contain dark:block sm:h-[58px] sm:w-[58px]"
+                priority
+                unoptimized
+              />
+            </span>
+            <h1 className="font-display min-w-0 truncate text-xl font-semibold leading-none tracking-[0.03em] text-slate-900 dark:!text-white sm:text-[2rem]">
               Petal Paradise
             </h1>
             </Link>

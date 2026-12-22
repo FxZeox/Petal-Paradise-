@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -21,7 +22,6 @@ export default function AdminLogin() {
       const adminPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD;
 
       if (email === adminEmail && password === adminPassword) {
-        // Store token in localStorage
         localStorage.setItem('adminToken', adminPassword);
         router.push('/admin');
       } else {
@@ -35,29 +35,34 @@ export default function AdminLogin() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-800 to-amber-600 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        {/* Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-6 space-y-5">
-          {/* Logo */}
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[linear-gradient(145deg,#10203a,#18375f,#0f1c31)] p-4">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(108,166,221,0.18),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(216,177,91,0.16),transparent_24%)]" />
+      <div className="relative w-full max-w-sm">
+        <div className="rounded-[30px] bg-white/95 p-6 shadow-[0_24px_60px_rgba(15,28,49,0.28)] backdrop-blur sm:p-7">
           <div className="text-center">
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-transparent">
+            <Image
+              src="/brand-images/logo"
+              alt="Petal Paradise logo"
+              width={64}
+              height={64}
+              className="mx-auto h-16 w-16 object-contain"
+              unoptimized
+            />
+            <h1 className="mt-3 font-display text-3xl font-semibold text-slate-900">
               Petal Paradise
             </h1>
-            <p className="text-gray-400 text-xs mt-1">Admin Login</p>
+            <p className="mt-1 text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-slate-500">Admin Login</p>
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-3">
             {error && (
-              <div className="rounded-lg bg-red-50 p-3 text-red-700 text-xs font-medium">
+              <div className="rounded-2xl bg-red-50 p-3 text-xs font-medium text-red-700">
                 {error}
               </div>
             )}
 
-            {/* Email */}
             <div className="space-y-1">
-              <label htmlFor="email" className="block text-xs font-semibold text-gray-600">
+              <label htmlFor="email" className="block text-xs font-semibold text-slate-600">
                 Email Address
               </label>
               <input
@@ -67,13 +72,12 @@ export default function AdminLogin() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
                 disabled={loading}
-                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 outline-none transition-all focus:border-amber-500 focus:ring-2 focus:ring-amber-100 disabled:bg-gray-50"
+                className="w-full rounded-2xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-[#d8b15b] focus:ring-2 focus:ring-[#d8b15b]/20 disabled:bg-slate-50"
               />
             </div>
 
-            {/* Password */}
             <div className="space-y-1">
-              <label htmlFor="password" className="block text-xs font-semibold text-gray-600">
+              <label htmlFor="password" className="block text-xs font-semibold text-slate-600">
                 Password
               </label>
               <input
@@ -83,34 +87,31 @@ export default function AdminLogin() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 disabled={loading}
-                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 outline-none transition-all focus:border-amber-500 focus:ring-2 focus:ring-amber-100 disabled:bg-gray-50"
+                className="w-full rounded-2xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-[#d8b15b] focus:ring-2 focus:ring-[#d8b15b]/20 disabled:bg-slate-50"
               />
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 text-white text-sm font-semibold transition-all hover:shadow-md hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100"
+              className="w-full rounded-full bg-[linear-gradient(135deg,#1f4f88,#d8b15b)] py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white shadow-[0_16px_32px_rgba(31,79,136,0.22)] transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
-          {/* Footer */}
-          <div className="text-center">
+          <div className="mt-4 text-center">
             <Link
               href="/"
-              className="text-xs text-blue-700 hover:text-amber-600 transition-colors"
+              className="text-xs font-medium text-[#1f4f88] transition-colors hover:text-[#b9872e]"
             >
               Back to Store
             </Link>
           </div>
         </div>
 
-        {/* Info Box */}
-        <div className="mt-4 rounded-lg bg-white/20 backdrop-blur-sm p-3 text-white text-xs text-center">
-          <p>🔐 Use your admin credentials to access the dashboard</p>
+        <div className="mt-4 rounded-2xl bg-white/12 p-3 text-center text-xs text-white/80 backdrop-blur-sm">
+          <p>Use your admin credentials to access the dashboard</p>
         </div>
       </div>
     </main>

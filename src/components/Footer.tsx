@@ -49,13 +49,16 @@ export default function Footer() {
             <div>
               <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-[#d8b15b]">Contact</h4>
               <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <span className="mt-0.5 flex-shrink-0 text-lg">📱</span>
-                  <div className="flex flex-col gap-2">
-                    <a href="tel:03007722700" className="text-sm font-medium text-white/72 transition hover:text-white">
-                      0300 7722700
-                    </a>
-                  </div>
+                <li>
+                  <a
+                    href="https://wa.me/923007722700"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat with us on WhatsApp"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white/80 transition hover:bg-white/14 hover:text-white"
+                  >
+                    <FaWhatsapp className="text-xl" aria-hidden="true" />
+                  </a>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="mt-0.5 flex-shrink-0 text-lg">📧</span>
@@ -91,10 +94,10 @@ export default function Footer() {
                   href="https://wa.me/923007722700"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-full bg-white/8 px-4 py-3 text-sm font-medium text-white/78 transition hover:bg-white/14 hover:text-white"
+                  aria-label="Chat with us on WhatsApp"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white/80 transition hover:bg-white/14 hover:text-white"
                 >
-                  <FaWhatsapp className="text-lg" aria-hidden="true" />
-                  <span>WhatsApp: 0300 7722700</span>
+                  <FaWhatsapp className="text-xl" aria-hidden="true" />
                 </a>
               </div>
             </div>
