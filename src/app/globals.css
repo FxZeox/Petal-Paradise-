@@ -1,30 +1,32 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f7f2e7;
-  --foreground: #0f1b2d;
-  --brand-navy: #0f1b2d;
-  --brand-gold: #c8a86b;
-  --brand-cream: #f7f2e7;
-  --background-light: #f7f2e7;
+  --background: #fffdf8;
+  --foreground: #16253f;
+  --muted: #62718b;
+  --brand-blue: #6ca6dd;
+  --brand-blue-deep: #244a7c;
+  --brand-gold: #d8b15b;
+  --brand-cream: #f5efe4;
+  --background-light: #f7f3eb;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans);
+  --font-sans: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-cormorant-garamond);
 }
 
 body {
-  background: var(--background-light);
+  min-height: 100vh;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at top left, rgba(108, 166, 221, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(216, 177, 91, 0.18), transparent 24%),
+    linear-gradient(180deg, #fffdf8 0%, #faf4ea 35%, #f4f8fc 68%, #fffdf7 100%);
   color: var(--foreground);
   overflow-x: hidden;
 }
@@ -33,8 +35,49 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Carousel animations */
-@keyframes fadeIn {
+html.dark {
+  color-scheme: dark;
+  --background: #0d1422;
+  --foreground: #f3f6fb;
+  --muted: #a9b4c8;
+  --background-light: #111a2a;
+}
+
+html.dark body {
+  background-color: #0d1422;
+  background-image:
+    radial-gradient(circle at top left, rgba(67, 119, 167, 0.2), transparent 30%),
+    radial-gradient(circle at top right, rgba(174, 133, 55, 0.13), transparent 26%),
+    linear-gradient(180deg, #0d1422 0%, #111a2a 50%, #0b1320 100%);
+}
+
+.product-card-title {
+  color: #0f172a !important;
+}
+
+.product-card-label {
+  color: #475569 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-slow-zoom,
+  .animate-float-gentle,
+  .animate-fade-up,
+  .animate-fade-soft {
+    animation: none;
+  }
+}
+
+::selection {
+  background: rgba(216, 177, 91, 0.22);
+  color: var(--foreground);
+}
+
+@keyframes fadeSoft {
   from {
     opacity: 0;
   }
@@ -43,10 +86,10 @@ html {
   }
 }
 
-@keyframes slideUp {
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -54,29 +97,75 @@ html {
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out;
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
 }
 
-.animate-slide-up {
-  animation: slideUp 0.6s ease-out;
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
 }
 
-/* Smooth transitions for interactive elements */
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.animate-fade-soft {
+  animation: fadeSoft 0.7s ease-out both;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 9s ease-in-out infinite alternate;
+}
+
+.shimmer-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  animation: shimmer 2.2s ease-in-out infinite;
+}
+
 button, a {
   transition: all 0.3s ease;
 }
 
-/* Product grid improvements */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1.5rem;
+img {
+  -webkit-user-drag: none;
 }
 
 @media (max-width: 640px) {
-  .product-grid {
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  body {
+    background-image:
+      radial-gradient(circle at top left, rgba(108, 166, 221, 0.16), transparent 34%),
+      radial-gradient(circle at top right, rgba(216, 177, 91, 0.16), transparent 26%),
+      linear-gradient(180deg, #fffdf8 0%, #faf4ea 48%, #f4f8fc 100%);
   }
 }

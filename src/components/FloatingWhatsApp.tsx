@@ -6,7 +6,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
   const orderMessage = encodeURIComponent(
-    'Hi Petal Paradise! I want to place an order. Please share details.'
+    'Hi Petal Paradise, I want to order a bracelet or bouquet.'
   );
 
   if (pathname.startsWith('/admin')) {
@@ -14,32 +14,14 @@ export default function FloatingWhatsApp() {
   }
 
   return (
-    <>
-      {/* Floating WhatsApp Button */}
-      <a
-        href={`https://wa.me/923007722700?text=${orderMessage}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-4 right-4 z-[70] flex items-center justify-center w-12 h-12 bg-green-500 rounded-full shadow-lg hover:bg-green-600 animate-float"
-        title="Chat with us on WhatsApp"
-      >
-        <FaWhatsapp className="text-white text-2xl" />
-      </a>
-
-      <style>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-6px);
-          }
-        }
-
-        .animate-float {
-          animation: float 0.8s ease-in-out infinite;
-        }
-      `}</style>
-    </>
+    <a
+      href={`https://wa.me/923007722700?text=${orderMessage}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
+      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#36d46f,#1eb85b)] text-white shadow-[0_20px_40px_rgba(37,211,102,0.38)] transition-all duration-300 hover:scale-110 hover:shadow-[0_24px_48px_rgba(37,211,102,0.46)] animate-float-gentle"
+    >
+      <FaWhatsapp className="text-3xl" aria-hidden="true" />
+    </a>
   );
 }

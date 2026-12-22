@@ -134,7 +134,7 @@ export default function ProductForm({ onSuccess, onCancel, initialData, adminTok
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
       <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-        <h2 className="mb-5 bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] bg-clip-text text-xl font-bold text-transparent">
+        <h2 className="mb-5 bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-xl font-bold text-transparent">
           {initialData ? 'Edit Product' : 'Add New Product'}
         </h2>
 
@@ -146,7 +146,7 @@ export default function ProductForm({ onSuccess, onCancel, initialData, adminTok
             <label className="block text-sm font-semibold text-gray-700">Product Image *</label>
             <div
               onClick={() => !uploading && fileInputRef.current?.click()}
-              className="relative h-44 w-full cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-[#D8C29A] bg-[#F7F2E7]/50 transition-all hover:bg-[#F7F2E7]"
+              className="relative h-44 w-full cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-amber-200 bg-amber-50/50 transition-all hover:bg-amber-50"
             >
               {imagePreview ? (
                 <Image
@@ -158,17 +158,17 @@ export default function ProductForm({ onSuccess, onCancel, initialData, adminTok
                 />
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-2">
-                  <svg className="h-8 w-8 text-[#D8C29A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="h-8 w-8 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
-                  <p className="text-sm font-medium text-[#AD8B45]">Click to upload image</p>
+                  <p className="text-sm font-medium text-amber-500">Click to upload image</p>
                 </div>
               )}
               
               {uploading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/80">
-                  <div className="h-7 w-7 animate-spin rounded-full border-4 border-[#C8A86B] border-t-transparent"></div>
-                  <p className="mt-2 text-xs font-semibold text-[#7A6235]">Uploading...</p>
+                  <div className="h-7 w-7 animate-spin rounded-full border-4 border-amber-500 border-t-transparent"></div>
+                  <p className="mt-2 text-xs font-semibold text-amber-700">Uploading...</p>
                 </div>
               )}
             </div>
@@ -178,33 +178,33 @@ export default function ProductForm({ onSuccess, onCancel, initialData, adminTok
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label htmlFor="name" className="block text-xs font-semibold text-gray-600">Product Name *</label>
-              <input id="name" type="text" name="name" required value={formData.name} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#E9DAC0]" />
+              <input id="name" type="text" name="name" required value={formData.name} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" />
             </div>
 
             <div className="space-y-1">
               <label htmlFor="price" className="block text-xs font-semibold text-gray-600">Price (Rs) *</label>
-              <input id="price" type="number" name="price" required value={formData.price} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#E9DAC0]" />
+              <input id="price" type="number" name="price" required value={formData.price} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" />
             </div>
           </div>
 
           <div className="space-y-1">
             <label htmlFor="whatsapp" className="block text-xs font-semibold text-gray-600">TikTok Link *</label>
-            <input id="whatsapp" type="url" name="whatsapp" required placeholder="https://www.tiktok.com/@yourpage" value={formData.whatsapp} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#E9DAC0]" />
+            <input id="whatsapp" type="url" name="whatsapp" required placeholder="https://www.tiktok.com/@yourpage" value={formData.whatsapp} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" />
           </div>
 
           <div className="space-y-1">
             <label htmlFor="description" className="block text-xs font-semibold text-gray-600">Description</label>
-            <textarea id="description" name="description" value={formData.description} onChange={handleInputChange} rows={3} placeholder="Short description for mobile cards" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-[#C8A86B] focus:ring-2 focus:ring-[#E9DAC0]" />
+            <textarea id="description" name="description" value={formData.description} onChange={handleInputChange} rows={3} placeholder="Short description for mobile cards" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" />
             <p className="text-[11px] text-gray-500">
               Keep it short for mobile: {descriptionWordCount}/{DESCRIPTION_WORD_LIMIT} words, about 2 lines
             </p>
           </div>
 
-          <div className="flex gap-3 pt-3 border-t border-[#EEE1CC]">
-            <button type="submit" disabled={loading || uploading} className="flex-1 rounded-full bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] py-2.5 text-sm font-semibold text-white transition-all hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+          <div className="flex gap-3 pt-3 border-t border-amber-50">
+            <button type="submit" disabled={loading || uploading} className="flex-1 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 py-2.5 text-sm font-semibold text-white transition-all hover:shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
               {loading ? 'Saving...' : initialData ? 'Update Product' : 'Add Product'}
             </button>
-            <button type="button" onClick={onCancel} className="flex-1 rounded-full border border-[#D8C29A] py-2.5 text-sm font-semibold text-[#7A6235] hover:bg-[#F7F2E7]">
+            <button type="button" onClick={onCancel} className="flex-1 rounded-full border border-amber-200 py-2.5 text-sm font-semibold text-amber-700 hover:bg-amber-50">
               Cancel
             </button>
           </div>

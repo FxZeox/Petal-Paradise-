@@ -1,16 +1,18 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import CartDrawer, { CartItem } from '@/components/CartDrawer';
 import ProductCard from '@/components/ProductCard';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import Footer from '@/components/Footer';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { Product } from '@/types';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -25,52 +27,103 @@ export default function Home() {
       if (!response.ok) throw new Error('Failed to fetch products');
       const data = await response.json();
       setProducts(data);
-    } catch (err: any) {
-      setError(err.message || 'Failed to load products');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load products');
     } finally {
       setLoading(false);
     }
   };
 
+  const addToCart = (product: Product) => {
+    setCartItems((currentItems) => {
+      const existingItem = currentItems.find(
+        (item) => item.product._id === product._id
+      );
+
+      if (existingItem) {
+        return currentItems.map((item) =>
+          item.product._id === product._id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...currentItems, { product, quantity: 1 }];
+    });
+    setIsCartOpen(true);
+  };
+
+  const updateCartQuantity = (productId: string, quantity: number) => {
+    if (quantity <= 0) {
+      setCartItems((currentItems) =>
+        currentItems.filter((item) => item.product._id !== productId)
+      );
+      return;
+    }
+
+    setCartItems((currentItems) =>
+      currentItems.map((item) =>
+        item.product._id === productId ? { ...item, quantity } : item
+      )
+    );
+  };
+
+  const removeFromCart = (productId: string) => {
+    setCartItems((currentItems) =>
+      currentItems.filter((item) => item.product._id !== productId)
+    );
+  };
+
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
-    <main className="min-h-screen bg-white">
-      <Navbar />
+    <main className="storefront min-h-screen overflow-x-hidden bg-transparent text-slate-900">
+      <Navbar cartCount={cartCount} onCartOpen={() => setIsCartOpen(true)} />
       <HeroSection products={products} loading={loading} />
 
-      {/* Products Section */}
-      <section id="products" className="py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#F7F2E7]/80 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8 sm:mb-10">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] bg-clip-text text-transparent">
+      <section
+        id="products"
+        className="relative px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20"
+      >
+        <div className="pointer-events-none absolute inset-x-0 top-8 h-48 bg-[radial-gradient(circle_at_center,rgba(108,166,221,0.12),transparent_65%)]" />
+        <div className="mx-auto max-w-[1280px]">
+          <div className="mb-10 text-center sm:mb-12">
+            <p className="mb-3 text-[0.72rem] font-semibold uppercase tracking-[0.42em] text-slate-500 dark:text-slate-400">
+              Curated Collection
+            </p>
+            <h2 className="font-display text-4xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
               Featured Collection
             </h2>
-            <p className="text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
               Discover our handcrafted bracelets and flower bouquets, each piece designed with elegance and care
             </p>
           </div>
 
-          {/* Products Grid */}
           {loading ? (
-            <div className="flex items-center justify-center min-h-96">
-              <div className="animate-spin">
-                <div className="w-12 h-12 border-4 border-[#D8C29A] border-t-[#C8A86B] rounded-full" />
+            <div className="flex min-h-96 items-center justify-center">
+              <div className="rounded-[32px] bg-white/75 px-10 py-12 shadow-[0_22px_60px_rgba(28,54,86,0.12)] backdrop-blur">
+                <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-[#d8b15b]/25 border-t-[#d8b15b]" />
               </div>
             </div>
           ) : error ? (
-            <div className="rounded-lg bg-red-50 p-6 text-center text-red-800">
-              <p className="font-semibold">Unable to load products</p>
-              <p className="text-sm mt-2">{error}</p>
+            <div className="mx-auto max-w-2xl rounded-[32px] bg-white/85 p-8 text-center shadow-[0_22px_60px_rgba(28,54,86,0.12)] backdrop-blur">
+              <p className="text-lg font-semibold text-red-800">Unable to load products</p>
+              <p className="mt-2 text-sm text-red-700">{error}</p>
             </div>
           ) : products.length === 0 ? (
-            <div className="rounded-lg bg-[#F7F2E7] p-6 text-center text-[#6B552C]">
-              <p className="font-semibold">No products available yet</p>
-              <p className="text-sm mt-2">Check back soon for new bracelets!</p>
+            <div className="mx-auto max-w-2xl rounded-[32px] bg-white/85 p-8 text-center shadow-[0_22px_60px_rgba(28,54,86,0.12)] backdrop-blur">
+              <p className="font-display text-3xl font-semibold text-slate-900">No products available yet</p>
+              <p className="mt-3 text-sm text-slate-600">Check back soon for new bracelets and bouquets!</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
-              {products.map((product) => (
-                <div key={product._id} className="animate-slide-up">
-                  <ProductCard product={product} />
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+              {products.map((product, index) => (
+                <div
+                  key={product._id}
+                  className="animate-fade-up"
+                  style={{ animationDelay: `${index * 70}ms` }}
+                >
+                  <ProductCard product={product} onAddToCart={addToCart} />
                 </div>
               ))}
             </div>
@@ -80,24 +133,14 @@ export default function Home() {
 
       <AboutSection />
       <Footer />
-      <FloatingWhatsApp />
 
-      <style>{`
-        @keyframes slideUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-slide-up {
-          animation: slideUp 0.6s ease-out;
-        }
-      `}</style>
+      <CartDrawer
+        items={cartItems}
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        onQuantityChange={updateCartQuantity}
+        onRemove={removeFromCart}
+      />
     </main>
   );
 }

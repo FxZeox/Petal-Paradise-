@@ -8,12 +8,21 @@ import { Product } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
 
+interface EditableProduct {
+  _id: string;
+  name: string;
+  price: string;
+  description: string;
+  image: string;
+  whatsapp: string;
+}
+
 export default function AdminDashboard() {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<any>(null);
+  const [editingProduct, setEditingProduct] = useState<EditableProduct | null>(null);
   const [adminToken, setAdminToken] = useState('');
   const [error, setError] = useState('');
 
@@ -35,8 +44,8 @@ export default function AdminDashboard() {
       if (!response.ok) throw new Error('Failed to fetch products');
       const data = await response.json();
       setProducts(data);
-    } catch (err: any) {
-      setError(err.message || 'Failed to load products');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load products');
     } finally {
       setLoading(false);
     }
@@ -69,25 +78,25 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#F7F2E7]/75 via-white to-[#F7F2E7]/70">
+    <main className="min-h-screen bg-gradient-to-br from-amber-50/30 via-white to-blue-50/30">
       {/* Navigation */}
-      <nav className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-[#E9DAC0]">
+      <nav className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-amber-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <h1 className="text-base font-bold bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] bg-clip-text text-transparent truncate">
+            <h1 className="text-base font-bold bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-transparent truncate">
               Admin Dashboard
             </h1>
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <Link
               href="/"
-              className="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-full border border-[#D8C29A] text-[#7A6235] text-xs font-semibold transition-all hover:bg-[#F7F2E7]"
+              className="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-full border border-amber-200 text-amber-700 text-xs font-semibold transition-all hover:bg-amber-50"
             >
               View Store
             </Link>
             <button
               onClick={handleLogout}
-              className="flex-1 sm:flex-none px-3 py-1.5 rounded-full bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] text-white text-xs font-semibold transition-all hover:shadow-md"
+              className="flex-1 sm:flex-none px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 text-white text-xs font-semibold transition-all hover:shadow-md"
             >
               Logout
             </button>
@@ -100,7 +109,7 @@ export default function AdminDashboard() {
         {/* Header */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] bg-clip-text text-transparent">Product Management</h2>
+            <h2 className="text-xl font-bold bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-transparent">Product Management</h2>
             <p className="text-gray-400 text-xs mt-1">Add, edit, and delete your products (bracelets & flowers)</p>
           </div>
           <button
@@ -108,7 +117,7 @@ export default function AdminDashboard() {
               setEditingProduct(null);
               setShowForm(true);
             }}
-            className="w-full sm:w-auto px-4 py-2 rounded-full bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] text-white text-xs font-semibold transition-all hover:shadow-md hover:scale-105"
+            className="w-full sm:w-auto px-4 py-2 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 text-white text-xs font-semibold transition-all hover:shadow-md hover:scale-105"
           >
             + Add New Product
           </button>
@@ -127,7 +136,7 @@ export default function AdminDashboard() {
               setShowForm(false);
               setEditingProduct(null);
             }}
-            initialData={editingProduct}
+            initialData={editingProduct ?? undefined}
           />
         )}
 
@@ -135,7 +144,7 @@ export default function AdminDashboard() {
         {loading ? (
           <div className="flex items-center justify-center min-h-96">
             <div className="animate-spin">
-              <div className="w-12 h-12 border-4 border-[#D8C29A] border-t-[#C8A86B] rounded-full" />
+              <div className="w-12 h-12 border-4 border-amber-200 border-t-amber-500 rounded-full" />
             </div>
           </div>
         ) : error ? (
@@ -144,7 +153,7 @@ export default function AdminDashboard() {
             <p className="text-sm mt-2">{error}</p>
           </div>
         ) : products.length === 0 ? (
-          <div className="rounded-lg bg-[#F7F2E7] p-6 sm:p-12 text-center text-[#6B552C]">
+          <div className="rounded-lg bg-amber-50 p-6 sm:p-12 text-center text-amber-800">
             <p className="text-lg font-semibold">No products yet</p>
             <p className="text-sm mt-2">Create your first bracelet or flower bouquet to get started</p>
             <button
@@ -152,7 +161,7 @@ export default function AdminDashboard() {
                 setEditingProduct(null);
                 setShowForm(true);
               }}
-              className="mt-4 px-6 py-2 rounded-lg bg-[#AD8B45] text-white font-semibold transition-all hover:bg-[#8A6F3F]"
+              className="mt-4 px-6 py-2 rounded-lg bg-amber-600 text-white font-semibold transition-all hover:bg-amber-700"
             >
               Add First Product
             </button>
@@ -160,7 +169,7 @@ export default function AdminDashboard() {
         ) : (
           <div className="overflow-x-auto rounded-lg shadow-lg">
             <table className="w-full min-w-[680px] bg-white">
-              <thead className="bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] text-white">
+              <thead className="bg-gradient-to-r from-blue-700 to-amber-500 text-white">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-semibold">Image</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold">Name</th>
@@ -169,9 +178,9 @@ export default function AdminDashboard() {
                   <th className="px-4 py-3 text-left text-xs font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F7F2E7]">
+              <tbody className="divide-y divide-amber-50">
                 {products.map((product) => (
-                  <tr key={product._id} className="hover:bg-[#F7F2E7]/60 transition-colors">
+                  <tr key={product._id} className="hover:bg-amber-50/60 transition-colors">
                     <td className="px-4 py-3">
                       <div className="relative h-12 w-12 overflow-hidden rounded-lg">
                         <Image
@@ -186,7 +195,7 @@ export default function AdminDashboard() {
                       <p className="text-sm font-semibold text-gray-800">{product.name}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-sm font-bold text-[#AD8B45]">Rs {product.price}</p>
+                      <p className="text-sm font-bold text-amber-500">Rs {product.price}</p>
                     </td>
                     <td className="px-4 py-3">
                       {product.whatsapp?.startsWith('http') ? (
@@ -194,7 +203,7 @@ export default function AdminDashboard() {
                           href={product.whatsapp}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-semibold text-[#7A6235] hover:text-[#6B552C]"
+                          className="text-xs font-semibold text-amber-700 hover:text-amber-800"
                         >
                           Open Link
                         </a>
@@ -216,7 +225,7 @@ export default function AdminDashboard() {
                             });
                             setShowForm(true);
                           }}
-                          className="px-3 py-1 rounded-full bg-[#F7F2E7] text-[#7A6235] font-semibold text-xs transition-all hover:bg-[#E9DAC0]"
+                          className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 font-semibold text-xs transition-all hover:bg-amber-100"
                         >
                           Edit
                         </button>

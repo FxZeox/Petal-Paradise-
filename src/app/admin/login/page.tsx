@@ -35,13 +35,13 @@ export default function AdminLogin() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#0F1B2D] via-[#15243B] to-[#C8A86B] flex items-center justify-center p-4">
+    <main className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-800 to-amber-600 flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         {/* Card */}
         <div className="bg-white rounded-2xl shadow-xl p-6 space-y-5">
           {/* Logo */}
           <div className="text-center">
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] bg-clip-text text-transparent">
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-700 to-amber-500 bg-clip-text text-transparent">
               Petal Paradise
             </h1>
             <p className="text-gray-400 text-xs mt-1">Admin Login</p>
@@ -67,7 +67,7 @@ export default function AdminLogin() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
                 disabled={loading}
-                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 outline-none transition-all focus:border-[#C8A86B] focus:ring-2 focus:ring-[#E9DAC0] disabled:bg-gray-50"
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 outline-none transition-all focus:border-amber-500 focus:ring-2 focus:ring-amber-100 disabled:bg-gray-50"
               />
             </div>
 
@@ -83,7 +83,7 @@ export default function AdminLogin() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 disabled={loading}
-                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 outline-none transition-all focus:border-[#C8A86B] focus:ring-2 focus:ring-[#E9DAC0] disabled:bg-gray-50"
+                className="w-full px-3 py-2 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 outline-none transition-all focus:border-amber-500 focus:ring-2 focus:ring-amber-100 disabled:bg-gray-50"
               />
             </div>
 
@@ -91,7 +91,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-full bg-gradient-to-r from-[#0F1B2D] to-[#C8A86B] text-white text-sm font-semibold transition-all hover:shadow-md hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100"
+              className="w-full py-2.5 rounded-full bg-gradient-to-r from-blue-700 to-amber-500 text-white text-sm font-semibold transition-all hover:shadow-md hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
@@ -101,7 +101,7 @@ export default function AdminLogin() {
           <div className="text-center">
             <Link
               href="/"
-              className="text-xs text-[#0F1B2D] hover:text-[#8A6F3F] transition-colors"
+              className="text-xs text-blue-700 hover:text-amber-600 transition-colors"
             >
               Back to Store
             </Link>
