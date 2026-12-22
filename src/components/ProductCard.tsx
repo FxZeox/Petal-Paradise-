@@ -1,6 +1,7 @@
 'use client';
 
 import { Product } from '@/types';
+import { normalizeProductDescription } from '@/lib/productDescription';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
@@ -15,9 +16,12 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
   const [imageError, setImageError] = useState(false);
   const [modalImageLoaded, setModalImageLoaded] = useState(false);
   const canPortal = typeof document !== 'undefined';
-  const modalDescription =
-    product.description?.trim() ||
-    'A handcrafted piece designed with care for a graceful, elegant look.';
+  const modalDescription = normalizeProductDescription(
+    product.description,
+    product.name,
+    product.price,
+    product._id
+  );
 
   useEffect(() => {
     // Prevent background scroll to avoid visual jump/flicker when modal opens.

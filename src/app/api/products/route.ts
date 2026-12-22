@@ -1,12 +1,23 @@
 import { connectToDatabase } from '@/lib/mongodb';
-import Product, { IProduct } from '@/models/Product';
+import { normalizeProductDescription } from '@/lib/productDescription';
+import Product from '@/models/Product';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET() {
   try {
     await connectToDatabase();
-    const products = await Product.find({}).sort({ createdAt: -1 });
-    return NextResponse.json(products, { status: 200 });
+    const products = await Product.find({}).sort({ createdAt: -1 }).lean();
+    const normalizedProducts = products.map((product) => ({
+      ...product,
+      description: normalizeProductDescription(
+        product.description,
+        product.name,
+        product.price,
+        String(product._id)
+      ),
+    }));
+
+    return NextResponse.json(normalizedProducts, { status: 200 });
   } catch (error: any) {
     return NextResponse.json(
       { message: 'Error fetching products', error: error.message },
@@ -36,7 +47,11 @@ export async function POST(request: NextRequest) {
       price: body.price,
       image: body.image,
       whatsapp: body.whatsapp,
-      description: body.description,
+      description: normalizeProductDescription(
+        body.description,
+        body.name,
+        body.price
+      ),
     });
 
     await product.save();
@@ -111,7 +126,17 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    const product = await Product.findByIdAndUpdate(id, body, {
+    const payload = {
+      ...body,
+      description: normalizeProductDescription(
+        body.description,
+        body.name,
+        body.price,
+        id
+      ),
+    };
+
+    const product = await Product.findByIdAndUpdate(id, payload, {
       new: true,
       runValidators: true,
     });

@@ -71,24 +71,24 @@ export default function Footer() {
 
             <div>
               <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-[#d8b15b]">Follow Us</h4>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="https://www.tiktok.com/@petalparadise786?_r=1&_t=ZS-955rV7PhOTK"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-full bg-white/8 px-4 py-3 text-sm font-medium text-white/78 transition hover:bg-white/14 hover:text-white"
+                  aria-label="Follow us on TikTok"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white/80 transition hover:bg-white/14 hover:text-white"
                 >
-                  <SiTiktok className="text-lg" aria-hidden="true" />
-                  <span>TikTok</span>
+                  <SiTiktok className="text-xl" aria-hidden="true" />
                 </a>
                 <a
                   href="https://www.instagram.com/patelparadise786?igsh=bzVlYW9mZDczcXhw"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-full bg-white/8 px-4 py-3 text-sm font-medium text-white/78 transition hover:bg-white/14 hover:text-white"
+                  aria-label="Follow us on Instagram"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white/80 transition hover:bg-white/14 hover:text-white"
                 >
-                  <FaInstagram className="text-lg" aria-hidden="true" />
-                  <span>Instagram</span>
+                  <FaInstagram className="text-xl" aria-hidden="true" />
                 </a>
                 <a
                   href="https://wa.me/923007722700"
